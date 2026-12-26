@@ -1661,3 +1661,40 @@ html.no-anim .bflies, html.no-anim .petals, html.no-float .bflies, html.no-float
 @media (max-width: 460px) { .card-grid.prog-row { grid-template-columns: 1fr; } }
 .f-social .socials { gap: 8px; flex-wrap: nowrap; }
 .f-social .soc { width: 40px; height: 40px; border-radius: 12px; flex: none; }
+
+/* ---------- header: Login ERP button ---------- */
+.btn-erp { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: transparent; color: var(--brand); border: 2px solid var(--brand); font-weight: 800; white-space: nowrap; transition: background .3s, color .3s, transform .3s var(--ease), box-shadow .3s; }
+.btn-erp:hover { background: var(--brand); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 20px -10px var(--brand); }
+.btn-erp .ico { flex: none; }
+.erp-btn { padding: 8px 14px; }
+.site-header:not(.scrolled) .on-dark-hero .erp-btn, .hero-dark .erp-btn { color: #fff; border-color: rgba(255,255,255,.7); }
+[data-theme="dark"] .btn-erp { color: #fff; border-color: rgba(255,255,255,.55); }
+[data-theme="dark"] .btn-erp:hover { background: #fff; color: var(--brand); }
+@media (max-width: 1360px) { .erp-btn .erp-txt { display: none; } .erp-btn { width: 42px; height: 42px; padding: 0; border-radius: 50%; } }
+.nav-mobile-extra .btn-erp { margin-top: 10px; padding: 12px 18px; }
+/* ERP button — fixes */
+@media (max-width: 1700px) { .erp-btn .erp-txt { display: none; } .erp-btn { width: 42px; height: 42px; padding: 0; border-radius: 50%; } }
+.site-header:not(.scrolled) .erp-btn { color: #fff; border-color: rgba(255, 255, 255, .75); background: rgba(255, 255, 255, .08); }
+.site-header:not(.scrolled) .erp-btn:hover { background: #fff; color: var(--brand); border-color: #fff; }
+@media (max-width: 1060px) { .nav-actions .erp-btn { display: none !important; } }
+.main-nav .nav-mobile-extra .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 18px; border-radius: 999px; font-weight: 800; font-size: 1rem; margin: 0; }
+.main-nav .nav-mobile-extra .btn-accent { background: var(--accent); color: var(--on-accent, #2b1600); border: 0; }
+.main-nav .nav-mobile-extra .btn-erp { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
+.main-nav .nav-mobile-extra .btn-erp:hover { background: var(--brand); color: #fff; }
+/* make room for the ERP button on laptops */
+@media (max-width: 1440px) and (min-width: 1061px) {
+  .main-nav a, .drop-btn { padding: 10px 10px; font-size: .92rem; }
+  .nav-wrap { gap: 10px; }
+  .nav-actions { gap: 7px; }
+  .tool-btn { width: 40px; height: 40px; }
+  .erp-btn { width: 40px; height: 40px; }
+  .hdr-btn { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 1300px) and (min-width: 1061px) {
+  .main-nav a, .drop-btn { padding: 9px 7px; font-size: .88rem; }
+  .logo-plate { padding: 6px 10px; }
+  .logo-plate img { max-width: 170px; height: auto; }
+}
+.site-header.scrolled .erp-btn { color: var(--brand) !important; border-color: var(--brand) !important; background: transparent !important; }
+.site-header.scrolled .erp-btn:hover { color: #fff !important; background: var(--brand) !important; }
+[data-theme="dark"] .site-header.scrolled .erp-btn { color: #fff !important; border-color: rgba(255,255,255,.6) !important; }
