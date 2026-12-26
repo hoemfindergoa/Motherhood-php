@@ -6,9 +6,9 @@
 // ============================================================
 
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'u638669370_motherhood');      // e.g. u123456789_motherhood
-define('DB_USER', 'u638669370_motherhood');      // e.g. u123456789_motherhood
-define('DB_PASS', 'vk~zCp:0');
+define('DB_NAME', 'u585870322_motherhood');      // e.g. u123456789_motherhood
+define('DB_USER', 'u585870322_motherhood');      // e.g. u123456789_motherhood
+define('DB_PASS', 'Motherhood@321');
 define('DB_PREFIX', 'mh_'); // table prefix used in motherhood.sql
 
 // ------------------------------------------------------------
