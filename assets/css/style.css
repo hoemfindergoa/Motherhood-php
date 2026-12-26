@@ -1698,3 +1698,25 @@ html.no-anim .bflies, html.no-anim .petals, html.no-float .bflies, html.no-float
 .site-header.scrolled .erp-btn { color: var(--brand) !important; border-color: var(--brand) !important; background: transparent !important; }
 .site-header.scrolled .erp-btn:hover { color: #fff !important; background: var(--brand) !important; }
 [data-theme="dark"] .site-header.scrolled .erp-btn { color: #fff !important; border-color: rgba(255,255,255,.6) !important; }
+/* Login ERP: always show the words, never just the lock */
+.erp-btn .erp-txt { display: inline !important; }
+.erp-btn { width: auto !important; height: auto !important; padding: 9px 15px !important; border-radius: 999px !important; }
+@media (max-width: 1440px) and (min-width: 1061px) {
+  .erp-btn { padding: 8px 12px !important; font-size: .86rem; gap: 5px; }
+  .hdr-btn { padding-left: 14px; padding-right: 14px; font-size: .86rem; }
+  .main-nav a, .drop-btn { padding: 9px 8px; font-size: .88rem; }
+  .theme-tools { gap: 5px; }
+  .tool-btn { width: 36px; height: 36px; }
+}
+@media (max-width: 1300px) and (min-width: 1061px) {
+  .main-nav a, .drop-btn { padding: 8px 6px; font-size: .84rem; }
+  .theme-tools { display: none; }
+}
+@media (max-width: 1700px) and (min-width: 1441px) {
+  .erp-btn { padding: 8px 13px !important; font-size: .9rem; gap: 6px; }
+  .hdr-btn { padding-left: 16px; padding-right: 16px; }
+  .main-nav a, .drop-btn { padding: 10px 10px; font-size: .92rem; }
+  .nav-wrap { gap: 10px; }
+  .nav-actions { gap: 7px; }
+  .tool-btn { width: 38px; height: 38px; }
+}
