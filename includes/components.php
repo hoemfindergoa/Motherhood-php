@@ -216,6 +216,15 @@ d.setAttribute('data-theme',m);d.setAttribute('data-palette',p);})();
       <div class="nav-mobile-extra">
         <a class="btn btn-accent btn-block" href="<?= url('admission') ?>">Enroll Now <?= icon('arrow-right', 18) ?></a>
         <a class="btn btn-erp btn-block" href="<?= e(ERP_LOGIN_URL) ?>" target="_blank" rel="noopener"><?= icon('lock', 17) ?> Login ERP</a>
+        <?php if (setting('show_switcher', 'yes') === 'yes'): ?>
+        <div class="m-theme">
+          <span>Theme</span>
+          <button type="button" class="m-mode" data-mode-toggle aria-label="Switch light / dark mode"><span class="i-sun"><?= icon('sun', 17) ?></span><span class="i-moon"><?= icon('moon', 17) ?></span><span class="pm-light">Dark</span><span class="pm-dark">Light</span></button>
+          <?php foreach (['crimson' => 'Motherhood Red', 'purple' => 'Royal Purple', 'berry' => 'Berry Pink', 'forest' => 'Forest Green'] as $pk => $pl): ?>
+            <button type="button" class="swatch sw-<?= $pk ?>" data-palette="<?= $pk ?>" title="<?= e($pl) ?>" aria-label="<?= e($pl) ?>"></button>
+          <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
         <a class="nav-call" href="<?= e(tel_link(page_contact()[0])) ?>"><?= icon('phone', 18) ?> <?= e(page_contact()[0]) ?></a>
       </div>
     </nav>
@@ -229,6 +238,7 @@ d.setAttribute('data-theme',m);d.setAttribute('data-palette',p);})();
           <button type="button" class="tool-btn" data-palette-toggle aria-label="Choose colour theme" aria-expanded="false" title="Colour theme"><?= icon('palette', 19) ?></button>
           <div class="palette-pop" data-palette-pop>
             <p>Colour theme</p>
+            <button type="button" class="pop-mode" data-mode-toggle><span class="i-sun"><?= icon('sun', 16) ?></span><span class="i-moon"><?= icon('moon', 16) ?></span> <span class="pm-light">Switch to dark</span><span class="pm-dark">Switch to light</span></button>
             <div class="palette-list">
               <?php foreach (['crimson' => 'Motherhood Red', 'purple' => 'Royal Purple', 'berry' => 'Berry Pink', 'forest' => 'Forest Green'] as $pk => $pl): ?>
                 <button type="button" class="swatch sw-<?= $pk ?>" data-palette="<?= $pk ?>" title="<?= e($pl) ?>" aria-label="<?= e($pl) ?>"></button>

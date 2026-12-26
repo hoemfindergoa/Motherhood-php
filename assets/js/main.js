@@ -10,14 +10,14 @@
   };
 
   /* ---------------- theme: light / dark + palettes ---------------- */
-  var modeBtn = $('[data-mode-toggle]');
-  if (modeBtn) {
-    modeBtn.addEventListener('click', function () {
+  $$('[data-mode-toggle]').forEach(function (modeBtn) {
+    modeBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       store.set('mh-mode', next);
     });
-  }
+  });
   var palBtn = $('[data-palette-toggle]'), palPop = $('[data-palette-pop]');
   function markSwatch() {
     var p = root.getAttribute('data-palette');
@@ -30,7 +30,7 @@
       var open = palPop.classList.toggle('open');
       palBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    $$('.swatch', palPop).forEach(function (s) {
+    $$('.swatch').forEach(function (s) {
       s.addEventListener('click', function () {
         var p = s.getAttribute('data-palette');
         root.setAttribute('data-palette', p);
