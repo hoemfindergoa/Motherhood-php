@@ -1,0 +1,52 @@
+# Motherhood Preschool & Daycare — Apache rules (cPanel / shared hosting)
+Options -Indexes
+DirectoryIndex index.php
+
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # If the site lives in a sub-folder (e.g. example.com/school/), set: RewriteBase /school/
+  RewriteBase /
+
+  # Block private folders and files
+  RewriteRule ^(includes|data)(/|$) - [F,L]
+  RewriteRule ^(config\.php|server\.php)$ - [F,L]
+
+  # Old website addresses -> new pages
+  RewriteRule ^Ourcenters/?$ centers [R=301,L]
+  RewriteRule ^Whyus/?$ why-us [R=301,L]
+  RewriteRule ^Programs/?$ programs [R=301,L]
+  RewriteRule ^enroll/?$ admission [R=301,L]
+  RewriteRule ^blogs/?$ blog [R=301,L]
+
+  # Pretty URLs
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^centers/([A-Za-z0-9-]+)/?$ center.php?slug=$1 [L,QSA]
+  RewriteRule ^blog/([A-Za-z0-9-]+)/?$ post.php?slug=$1 [L,QSA]
+
+  # /about -> about.php etc.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.php -f [OR]
+  RewriteCond %{REQUEST_FILENAME}.php -f
+  RewriteRule ^([A-Za-z0-9-]+)/?$ $1.php [L]
+
+  # Anything else that does not exist -> friendly 404 page
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . 404.php [L]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml
+</IfModule>
