@@ -109,6 +109,9 @@ function logo_mark_svg(): string
         . '<circle cx="24" cy="12.5" r="4.2" fill="#fff"/><path d="M19 27.5c1.4 1.6 3 2.4 5 2.4s3.6-.8 5-2.4" stroke="var(--accent)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 }
 
+/** Staff ERP login (set in code, not in the database). */
+const ERP_LOGIN_URL = 'https://admin.bestpreschoolanddaycare.com/';
+
 function page_header(array $page = []): void
 {
     $siteName = setting('site_name');
@@ -212,6 +215,7 @@ d.setAttribute('data-theme',m);d.setAttribute('data-palette',p);})();
       </ul>
       <div class="nav-mobile-extra">
         <a class="btn btn-accent btn-block" href="<?= url('admission') ?>">Enroll Now <?= icon('arrow-right', 18) ?></a>
+        <a class="btn btn-erp btn-block" href="<?= e(ERP_LOGIN_URL) ?>" target="_blank" rel="noopener"><?= icon('lock', 17) ?> Login ERP</a>
         <a class="nav-call" href="<?= e(tel_link(page_contact()[0])) ?>"><?= icon('phone', 18) ?> <?= e(page_contact()[0]) ?></a>
       </div>
     </nav>
@@ -234,6 +238,7 @@ d.setAttribute('data-theme',m);d.setAttribute('data-palette',p);})();
         </div>
       </div>
       <?php endif; ?>
+      <a class="btn btn-erp btn-sm hide-mobile erp-btn" href="<?= e(ERP_LOGIN_URL) ?>" target="_blank" rel="noopener" title="Login to ERP" aria-label="Login ERP"><?= icon('lock', 16) ?><span class="erp-txt">Login ERP</span></a>
       <?php if (setting('header_btn_text', 'Enroll Now') !== ''): ?><a class="btn btn-accent btn-sm hide-mobile hdr-btn" href="<?= e(slide_link(setting('header_btn_link', 'admission'))) ?>"><?= e(setting('header_btn_text', 'Enroll Now')) ?></a><?php endif; ?>
       <button type="button" class="nav-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
