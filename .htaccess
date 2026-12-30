@@ -2,7 +2,6 @@
 Options -Indexes
 DirectoryIndex index.php
 
-
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # If the site lives in a sub-folder (e.g. example.com/school/), set: RewriteBase /school/
@@ -11,6 +10,7 @@ DirectoryIndex index.php
   # Block private folders and files
   RewriteRule ^(includes|data)(/|$) - [F,L]
   RewriteRule ^(config\.php|server\.php)$ - [F,L]
+  RewriteRule (^|/)_[^/]*\.php$ - [F,L]
 
   # Old website addresses -> new pages
   RewriteRule ^Ourcenters/?$ centers [R=301,L]
@@ -19,15 +19,28 @@ DirectoryIndex index.php
   RewriteRule ^enroll/?$ admission [R=301,L]
   RewriteRule ^blogs/?$ blog [R=301,L]
 
+  # Website: old ".php" addresses -> clean addresses (GET only, so forms keep working; admin panel not touched)
+  RewriteCond %{REQUEST_METHOD} =GET
+  RewriteCond %{THE_REQUEST} \s/+center\.php\?slug=([A-Za-z0-9-]+)[\s&]
+  RewriteRule ^center\.php$ /centers/%1? [R=301,L]
+  RewriteCond %{REQUEST_METHOD} =GET
+  RewriteCond %{THE_REQUEST} \s/+post\.php\?slug=([A-Za-z0-9-]+)[\s&]
+  RewriteRule ^post\.php$ /blog/%1? [R=301,L]
+  RewriteCond %{REQUEST_METHOD} =GET
+  RewriteCond %{THE_REQUEST} \s/+index\.php[\s?]
+  RewriteRule ^index\.php$ / [R=301,L]
+  RewriteCond %{REQUEST_METHOD} =GET
+  RewriteCond %{THE_REQUEST} \s/+([A-Za-z0-9-]+)\.php[\s?]
+  RewriteRule ^([A-Za-z0-9-]+)\.php$ /$1 [R=301,L]
+
   # Pretty URLs
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
   RewriteRule ^centers/([A-Za-z0-9-]+)/?$ center.php?slug=$1 [L,QSA]
   RewriteRule ^blog/([A-Za-z0-9-]+)/?$ post.php?slug=$1 [L,QSA]
 
-  # /about -> about.php etc.
+  # /about -> about.php etc. (website pages only; the admin panel keeps .php)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.php -f [OR]
   RewriteCond %{REQUEST_FILENAME}.php -f
   RewriteRule ^([A-Za-z0-9-]+)/?$ $1.php [L]
 
